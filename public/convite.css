@@ -1,0 +1,1367 @@
+/* Página de aviso (convite inválido, erros, raiz do site) */
+
+.aviso {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 2rem 1.5rem;
+  background:
+    radial-gradient(60rem 30rem at 50% -10%, color-mix(in srgb, var(--botao) 35%, transparent), transparent 70%),
+    var(--fundo);
+}
+
+.aviso__caixa {
+  max-width: 30rem;
+  text-align: center;
+}
+
+.aviso__caixa h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 7vw, 2.75rem);
+}
+
+.aviso__caixa p:last-child {
+  color: var(--texto-suave);
+}
+
+/* Capa: a foto é escura, então as cores de texto são trocadas só aqui dentro. */
+
+.capa {
+  --texto: #fdf9f1;
+  --texto-suave: #e3d9c6;
+  --ouro: #f3d48f;
+  --linha: rgba(243, 212, 143, 0.4);
+  position: relative;
+  display: grid;
+  /* Sobra espaço para a contagem, que sobe por cima do fim da capa, caber inteira na primeira tela. */
+  min-height: min(100svh - 5.75rem, 54rem);
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1c160d;
+  color: var(--texto);
+}
+
+.capa__foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  animation: capa-zoom 12s var(--saida-suave) both;
+}
+
+.capa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 18, 9, 0.5) 0%,
+    rgba(24, 18, 9, 0.12) 32%,
+    rgba(24, 18, 9, 0.78) 70%,
+    rgba(24, 18, 9, 0.95) 100%
+  );
+}
+
+@keyframes capa-zoom {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+.capa__conteudo {
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem 6.5rem;
+  /* Em tela baixa (celular com as barras do navegador) os respiros encolhem, para a capa não passar da altura reservada. */
+  padding: clamp(1rem, 7svh, 6rem) 1.5rem clamp(4.5rem, 13svh, 6.5rem);
+}
+
+/* Entrada em cascata: cada linha da capa aparece um pouco depois da anterior. */
+.capa__conteudo > * {
+  animation: subir 500ms var(--saida-suave) both;
+}
+
+.capa__conteudo > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.capa__conteudo > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.capa__conteudo > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.capa__conteudo > :nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.capa__conteudo > :nth-child(6) {
+  animation-delay: 300ms;
+}
+
+/* Selo de prazo, acima do título: pequeno, mas é o único elemento cheio além do botão. */
+.capa__prazo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  padding: 0.22rem 0.65rem 0.22rem 0.45rem;
+  border-radius: 999px;
+  background: var(--botao);
+  color: var(--botao-texto);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.capa__prazo[hidden] {
+  display: none;
+}
+
+.capa__prazo .icone {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/* O selo ocupa uma linha própria: o sobretítulo vem logo abaixo. */
+.capa__prazo + .sobretitulo {
+  margin-bottom: 0.5rem;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+.capa h1 {
+  font-size: clamp(3.4rem, 17vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.capa__convite {
+  display: flex;
+  flex-wrap: wrap;
+  /* Os dois partem da mesma linha de base. O selo sobe depois, em .capa__preco, para casar o meio das maiúsculas. */
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+  margin-top: 1rem;
+  --convite: 1.25rem;
+  font-size: var(--convite);
+}
+
+.capa__convite strong {
+  color: var(--ouro);
+  font-weight: 650;
+}
+
+.capa__dados {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.5rem 0 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linha);
+}
+
+.capa__dados div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+}
+
+.capa__dados .icone {
+  grid-row: span 2;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--ouro);
+}
+
+.capa__dados dt {
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.capa__dados dd {
+  margin: 0;
+  font-family: var(--titulos);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Valor por dia como selo pequeno, na mesma linha do "Bora?": não ocupa altura.
+   Fundo escuro e texto claro, porque fica por cima da foto. */
+.capa__preco {
+  --selo: 0.72rem;
+  position: relative;
+  /* O "Bora?" é maior, então o meio do B fica acima do meio do M quando os dois assentam na mesma linha.
+     O selo sobe metade da diferença entre as alturas das maiúsculas (cerca de 0,71 do tamanho da fonte). */
+  top: calc((var(--selo) - var(--convite)) * 0.355);
+  /* Um pouco mais de respiro em cima: compensa as maiúsculas e os números, que não têm descendentes. */
+  padding: 0.24rem 0.6rem 0.18rem;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: rgba(24, 18, 9, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--texto-suave);
+  font-size: var(--selo);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.capa__preco strong {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+/* Onde o navegador recorta a caixa do texto na altura das maiúsculas, o alinhamento sai das métricas
+   da própria fonte: as duas caixas viram "do topo do B até a linha de base" e basta centralizá-las.
+   Nos demais, vale o ajuste por proporção acima. */
+@supports (text-box: trim-both cap alphabetic) {
+  .capa__convite {
+    align-items: center;
+  }
+
+  .capa__convite > span {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .capa__preco {
+    top: 0;
+    padding: 0.42rem 0.6rem;
+  }
+}
+
+/* Contagem regressiva: um cartão que sobe por cima do fim da capa. */
+
+.contagem {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 2.5rem);
+  max-width: 43rem;
+  margin: -3.5rem auto 0;
+  padding: 1.1rem 0.75rem 1.2rem;
+  border: 1px solid var(--linha);
+  border-radius: calc(var(--raio) + 4px);
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+
+.contagem__titulo {
+  margin-bottom: 0.7rem;
+  color: var(--ouro);
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.contagem__grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.contagem__item {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.contagem__item + .contagem__item {
+  border-left: 1px solid var(--linha-suave);
+}
+
+.contagem__valor {
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: clamp(2rem, 9vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.contagem__rotulo {
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contagem--fim .contagem__titulo {
+  margin: 0.4rem 0;
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+/* Seções */
+
+.secao {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 0;
+  scroll-margin-top: 1rem;
+}
+
+.secao--larga {
+  max-width: 68rem;
+}
+
+.secao h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 6vw, 2.3rem);
+}
+
+/* Números e destaques */
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+}
+
+.numeros li {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 1rem 0.25rem 0.9rem;
+}
+
+.numeros li + li {
+  border-left: 1px solid var(--linha-suave);
+}
+
+.numeros .icone {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-bottom: 0.25rem;
+  color: var(--ouro);
+}
+
+.numeros__valor {
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.numeros__rotulo {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+}
+
+.destaques {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.destaques li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.9rem 0.3rem 0.8rem;
+  border: 1px solid var(--linha-suave);
+  border-radius: 14px;
+  background: var(--cartao);
+  font-size: 0.84rem;
+  font-weight: 550;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.destaques .icone {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--ouro);
+}
+
+/* Galeria */
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-flow: dense;
+  gap: 0.5rem;
+}
+
+.galeria__item {
+  aspect-ratio: 1;
+}
+
+.galeria__item--grande {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.galeria__item--larga {
+  grid-column: span 2;
+  aspect-ratio: 2 / 1;
+}
+
+.galeria__botao {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--raio);
+  background: var(--cartao-claro);
+  cursor: zoom-in;
+  transition: transform 160ms var(--saida-suave);
+}
+
+.galeria__botao:active {
+  transform: scale(0.98);
+}
+
+.galeria__botao img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms var(--saida-suave);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .galeria__botao:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* Visor de fotos: sempre escuro, com as cores trocadas só aqui dentro. */
+
+.visor {
+  --texto: #fdf9f1;
+  --texto-suave: #d6cbb7;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(14, 11, 6, 0.97);
+  color: var(--texto);
+}
+
+.visor[open] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  animation: aparecer 180ms ease-out;
+}
+
+.visor::backdrop {
+  background: rgba(14, 11, 6, 0.9);
+}
+
+.visor img {
+  max-width: 100vw;
+  max-height: calc(100dvh - 9.5rem);
+  margin-top: 4rem;
+  object-fit: contain;
+}
+
+.visor[open] img {
+  animation: visor-foto 220ms var(--saida-suave);
+}
+
+@keyframes visor-foto {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.visor__legenda {
+  padding: 0.9rem 1.5rem 5.25rem;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.visor__botao {
+  position: absolute;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgba(253, 249, 241, 0.28);
+  border-radius: 999px;
+  background: rgba(40, 32, 20, 0.85);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms var(--saida-suave);
+}
+
+.visor__botao:active {
+  transform: scale(0.97);
+}
+
+.visor__botao--fechar {
+  top: 1rem;
+  right: 1rem;
+}
+
+.visor__botao--anterior {
+  bottom: 1.25rem;
+  left: 1rem;
+}
+
+.visor__botao--proxima {
+  bottom: 1.25rem;
+  right: 1rem;
+}
+
+/* Quartos */
+
+.quartos {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.quarto {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--linha-suave);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+.quarto img {
+  width: 100%;
+  height: 100%;
+  min-height: 6rem;
+  object-fit: cover;
+}
+
+.quarto__texto {
+  display: grid;
+  align-content: center;
+  gap: 0.15rem;
+  padding: 0.8rem 1.1rem;
+}
+
+.quarto__texto h3 {
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.quarto__texto p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.quarto__texto .quarto__lugares {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ouro);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Datas */
+
+.agenda {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.agenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--linha-suave);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+.agenda__icone {
+  display: grid;
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--botao) 28%, transparent);
+  color: var(--ouro);
+}
+
+.agenda p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* Entrar na lista */
+
+.rsvp {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem 1.1rem 1.4rem;
+  border: 1px solid var(--linha);
+  border-radius: calc(var(--raio) + 6px);
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+}
+
+.rsvp fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rsvp__situacao,
+.rsvp__mensagem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--texto) 6%, transparent);
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+.rsvp__situacao .icone {
+  display: none;
+}
+
+.rsvp__situacao[data-estado="vou"],
+.rsvp__mensagem {
+  background: color-mix(in srgb, var(--verde) 11%, transparent);
+  color: var(--verde);
+}
+
+.rsvp__situacao[data-estado="vou"] .icone {
+  display: block;
+}
+
+.rsvp__mensagem--erro {
+  background: color-mix(in srgb, var(--erro) 9%, transparent);
+  color: var(--erro);
+}
+
+/* A mensagem entra com um leve deslize, e some sem animação. */
+.rsvp__mensagem {
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms var(--saida-suave);
+}
+
+@starting-style {
+  .rsvp__mensagem {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.entrar,
+.nomes {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Contagem discreta do prazo, acima do formulário: texto pequeno, sem caixa. */
+.prazo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.prazo[hidden] {
+  display: none;
+}
+
+.prazo .icone {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--ouro);
+}
+
+.prazo__texto {
+  display: grid;
+  gap: 0.05rem;
+  line-height: 1.25;
+}
+
+.prazo__texto span {
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.prazo__texto strong {
+  font-family: var(--titulos);
+  font-size: 1.05rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.pendente {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--botao) 22%, transparent);
+  color: var(--botao-texto);
+  font-size: 0.95rem;
+}
+
+/* Contador de pessoas */
+
+.contador {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 3.5rem;
+  align-items: center;
+  padding: 0.35rem;
+  border: 1px solid rgba(44, 33, 15, 0.2);
+  border-radius: 999px;
+  background: var(--fundo);
+}
+
+.contador__botao {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--botao);
+  color: var(--botao-texto);
+  cursor: pointer;
+  /* Evita o zoom de toque duplo ao apertar várias vezes seguidas. */
+  touch-action: manipulation;
+  transition:
+    transform 120ms var(--saida-suave),
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.contador__botao .icone {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke-width: 2.25;
+}
+
+.contador__botao:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+.contador__botao:disabled {
+  background: color-mix(in srgb, var(--texto) 10%, transparent);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.campo .contador__valor {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 2.1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.contador__valor::-webkit-outer-spin-button,
+.contador__valor::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+/* Passos da inscrição */
+
+.passo {
+  display: grid;
+  gap: 1rem;
+}
+
+.passo + .passo {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linha-suave);
+}
+
+.passo__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.15rem;
+}
+
+.passo__numero {
+  display: grid;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--texto);
+  color: var(--fundo);
+  font-family: var(--corpo);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Escolhas de pagamento: linhas inteiras clicáveis, sempre com uma marcada. */
+
+.opcoes {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.opcoes legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.opcao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid rgba(44, 33, 15, 0.16);
+  border-radius: 12px;
+  background: var(--fundo);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 160ms var(--saida-suave),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.opcao:active {
+  transform: scale(0.98);
+}
+
+/* O campo de verdade fica invisível por cima da linha, e o marcador redondo é desenhado. */
+.opcao input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcao::before {
+  content: "";
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid rgba(44, 33, 15, 0.3);
+  border-radius: 50%;
+  background: var(--cartao);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.opcao:has(input:checked) {
+  border-color: var(--ouro);
+  background: color-mix(in srgb, var(--botao) 20%, var(--cartao));
+}
+
+.opcao:has(input:checked)::before {
+  border-color: var(--ouro);
+  box-shadow: inset 0 0 0 0.25rem var(--ouro);
+}
+
+.opcao:has(input:focus-visible) {
+  outline: 2px solid var(--ouro);
+  outline-offset: 3px;
+}
+
+.opcao__nome .icone {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--ouro);
+}
+
+.opcao small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.opcao__valor,
+.opcao__total {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.opcao__nome {
+  white-space: nowrap;
+}
+
+.opcao__total {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Em telas muito estreitas o total de cada parcela não cabe: ele continua no quadro de total. */
+@media (max-width: 350px) {
+  .opcao__total[data-total] {
+    display: none;
+  }
+}
+
+/* Pix e cartão: linhas mais altas, com o valor em destaque. */
+
+.opcao--meio {
+  padding: 0.8rem 0.75rem;
+  border-radius: 16px;
+}
+
+.opcao--meio .opcao__nome {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.4rem;
+}
+
+.opcao--meio .opcao__nome small {
+  grid-column: 1 / -1;
+}
+
+.opcao--meio .opcao__valor {
+  font-family: var(--titulos);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.opcao--meio .opcao__valor small {
+  font-family: var(--corpo);
+  letter-spacing: 0;
+}
+
+/* As parcelas só aparecem com o cartão escolhido, e entram com um leve deslize. */
+
+.opcoes--parcelas {
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms var(--saida-suave);
+}
+
+.opcoes--parcelas[hidden],
+.rsvp:has(input[name="meio"][value="pix"]:checked) .opcoes--parcelas {
+  display: none;
+}
+
+@starting-style {
+  .opcoes--parcelas {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Total e nota */
+
+.total {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.15rem 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--texto) 5%, transparent);
+}
+
+.total__rotulo {
+  font-weight: 650;
+}
+
+.total__detalhe {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+/* Valor por dia de cada pessoa, logo abaixo do total. Muda com a forma de pagamento. */
+.total__dia {
+  color: var(--ouro);
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.total__valor {
+  font-family: var(--titulos);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pagar__garantia {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.pagar__garantia .icone {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--verde);
+  stroke-width: 2.25;
+}
+
+.pagar__nota {
+  margin-top: -0.6rem;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .opcao:hover {
+    border-color: var(--ouro);
+  }
+}
+
+/* Quem vai */
+
+.confirmados__resumo {
+  color: var(--texto-suave);
+  font-weight: 550;
+}
+
+.confirmados__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.confirmados__lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.7rem;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: var(--cartao);
+  font-size: 0.95rem;
+}
+
+.confirmados__lista .icone {
+  width: 1rem;
+  height: 1rem;
+  color: var(--verde);
+  stroke-width: 2.5;
+}
+
+.confirmados__lista span {
+  display: grid;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--botao) 45%, transparent);
+  color: var(--botao-texto);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Rodapé e confete */
+
+.rodape {
+  max-width: 46rem;
+  margin: 3rem auto 0;
+  padding: 1.5rem 1.25rem calc(2.25rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linha-suave);
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.confete {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Telas baixas: celular pequeno ou com barras de navegador altas. A capa fica mais compacta para a contagem caber. */
+
+@media (max-height: 640px) {
+  .capa__convite {
+    margin-top: 0.6rem;
+  }
+
+  .capa__dados {
+    gap: 0.6rem;
+    margin: 1rem 0 1.25rem;
+    padding-top: 0.9rem;
+  }
+}
+
+@media (max-height: 540px) {
+  .capa h1 {
+    font-size: clamp(2.75rem, 14vw, 7.5rem);
+  }
+
+  .capa__convite {
+    margin-top: 0.4rem;
+    --convite: 1.1rem;
+  }
+
+  .capa__dados {
+    margin: 0.75rem 0 1rem;
+    padding-top: 0.75rem;
+  }
+
+  .contagem {
+    padding: 0.8rem 0.75rem 0.9rem;
+  }
+
+  .contagem__titulo {
+    margin-bottom: 0.45rem;
+  }
+}
+
+/* Celular: a capa mostra só o essencial. Os ícones já dizem "quando" e "onde",
+   então os rótulos ficam apenas para leitores de tela, e os dados ocupam uma linha cada.
+   Fica depois das regras de altura porque aqui os respiros já acompanham a altura da tela. */
+@media (max-width: 480px) {
+  .capa__conteudo {
+    /* Um respiro só, que cresce com a altura: os elementos se espalham até perto do topo da capa
+       em vez de deixarem a foto vazia em cima, e em tela baixa encolhem para a contagem caber.
+       A conta foi calibrada para sobrar de 10 a 20 px acima do selo entre 480 e 700 px de altura. */
+    --respiro: clamp(0.5rem, 10svh - 2.4rem, 2.4rem);
+  }
+
+  .capa__prazo {
+    margin-bottom: var(--respiro);
+  }
+
+  .capa__prazo + .sobretitulo {
+    margin-bottom: calc(var(--respiro) * 0.6);
+  }
+
+  .capa h1 {
+    font-size: clamp(2.9rem, 14.5vw, 7.5rem);
+  }
+
+  .capa__convite {
+    margin-top: var(--respiro);
+    --convite: 1.05rem;
+  }
+
+  .capa__dados {
+    gap: calc(var(--respiro) * 0.8);
+    margin: calc(var(--respiro) * 1.5) 0 calc(var(--respiro) * 1.6);
+    padding-top: calc(var(--respiro) * 1.25);
+  }
+
+  .capa__dados dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .capa__dados .icone {
+    grid-row: auto;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .capa__dados dd {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .capa__conteudo > .botao {
+    min-height: 3rem;
+    padding-block: 0.7rem;
+  }
+
+  .contagem {
+    padding: 0.85rem 0.75rem 0.95rem;
+  }
+
+  .contagem__titulo {
+    margin-bottom: 0.5rem;
+    font-size: 0.68rem;
+  }
+
+  .contagem__valor {
+    font-size: clamp(1.6rem, 7.5vw, 2.4rem);
+  }
+
+  .contagem__rotulo {
+    font-size: 0.66rem;
+  }
+}
+
+/* Telas maiores */
+
+@media (min-width: 720px) {
+  .capa__conteudo {
+    padding-bottom: 7.5rem;
+  }
+
+  .capa__dados {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    column-gap: 3rem;
+  }
+
+  .secao {
+    padding-top: 4.5rem;
+  }
+
+  .galeria {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7rem;
+  }
+
+  .quartos,
+  .agenda {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .quarto {
+    grid-template-columns: 1fr;
+  }
+
+  .quarto img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .rsvp {
+    padding: 1.75rem;
+  }
+}
+
+/* Com movimento reduzido ficam só os esmaecimentos. */
+@media (prefers-reduced-motion: reduce) {
+  .capa__foto {
+    animation: none;
+  }
+
+  .capa__conteudo > *,
+  .visor[open] img {
+    animation-name: aparecer;
+  }
+
+  .galeria__botao,
+  .galeria__botao img,
+  .contador__botao,
+  .opcao,
+  .opcoes--parcelas,
+  .visor__botao {
+    transition-property: border-color, background-color, color, opacity;
+  }
+
+  .galeria__botao:active,
+  .opcao:active,
+  .contador__botao:active:not(:disabled),
+  .visor__botao:active {
+    transform: none;
+  }
+
+  @starting-style {
+    .rsvp__mensagem {
+      transform: none;
+    }
+  }
+}
+
+/* Evento sem foto de capa: fundo escuro com um brilho discreto no lugar da foto. */
+
+.capa--sem-foto {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(232, 187, 94, 0.22) 0%, rgba(232, 187, 94, 0) 60%),
+    #1c160d;
+}
+
+.capa--sem-foto::after {
+  content: none;
+}
+
+/* Texto livre sobre o evento */
+
+.sobre {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+.sobre:last-child {
+  margin-bottom: 0;
+}

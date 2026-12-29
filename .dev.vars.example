@@ -1,0 +1,9 @@
+# Copie este arquivo para .dev.vars, que não vai para o repositório.
+
+# Chave de acesso do painel, com pelo menos 8 caracteres. Em produção, use uma chave longa e aleatória.
+ADMIN_KEY="troque-por-uma-chave-local"
+
+# Pagamento pelo Mercado Pago. Sem o Access Token, os eventos pagos ficam com a lista fechada.
+# Use aqui as credenciais de TESTE da aplicação, nunca as de produção.
+# MP_ACCESS_TOKEN="TEST-..."
+# MP_WEBHOOK_SECRET="assinatura secreta da tela Webhooks da aplicação"

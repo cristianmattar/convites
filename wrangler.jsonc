@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "convites",
+  // A conta da Cloudflare não fica neste arquivo: defina CLOUDFLARE_ACCOUNT_ID no arquivo .env, que não vai para o repositório.
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Para desativar o site sem apagar nada, troque "workers_dev" para false e publique.
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Todo pedido passa pelo Worker, que aplica os cabeçalhos de segurança e as rotas.
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      // Sem "database_id": na primeira publicação, o Wrangler cria o banco com este nome ou usa o que já existir.
+      "binding": "DB",
+      "database_name": "convites",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

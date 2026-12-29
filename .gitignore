@@ -1,0 +1,18 @@
+# Dependências e arquivos gerados
+node_modules
+.wrangler
+dist
+
+# Segredos e configuração local: nunca vão para o repositório
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+!.env.example
+
+# Arquivos de ferramentas e do sistema
+.vscode
+.idea
+.DS_Store
+*.log

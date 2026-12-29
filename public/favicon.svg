@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Mattar</title>
+  <rect width="512" height="512" rx="116" fill="#231c12"/>
+  <path d="M84 384 194 132l110 252z" fill="#e8bb5e"/>
+  <path d="M208 384 318 132l110 252z" fill="#f6dfa6"/>
+  <path d="M208 384l48-110 48 110z" fill="#b8862a"/>
+</svg>
